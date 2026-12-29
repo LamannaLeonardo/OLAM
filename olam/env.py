@@ -1,11 +1,8 @@
-import unified_planning.environment as up_env
-from unified_planning.environment import Environment
+from unified_planning.environment import Environment, get_environment
 
-# Singleton "hard"
-ENV = Environment()
-
-# Rende questo ENV anche il GLOBAL_ENVIRONMENT usato internamente da UP
-up_env.GLOBAL_ENVIRONMENT = ENV
+# Use the unified planning global environment: replacing it would make the problems and
+# simulators created before importing olam incompatible with the ones created afterwards
+ENV = get_environment()
 
 
 def get_env() -> Environment:
